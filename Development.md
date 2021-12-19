@@ -1,1 +1,0 @@
-DGT Centaur Mods software d velopment
