@@ -13,7 +13,7 @@ Where RX is the receive for the board (i.e. your app or program sends to this) a
 
 ## DATA RETURNED FROM THE BOARD
 
-Packets of data from the board always take the same form. The first byte represents a message type (e.g. LEDs, the second byte is always 0, the third byte represents the entire length of the packet, followed by a variable number of bytes in a packet which consist of the data. For example, a hardware version may return:
+Packets of data from the board always take the same form. The first byte represents a message type, the second byte is always 0, the third byte represents the entire length of the packet, followed by a variable number of bytes in a packet which consist of the data. For example, a hardware version may return:
 
 [150, 0, 5, 1, 0]
 
