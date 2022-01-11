@@ -17,9 +17,9 @@ Packets of data from the board always take the same form. The first byte represe
 
 [150, 0, 5, 1, 0]
 
-Here 150 indicates the message is the hardward version. 0 always occurs, 5 indicates the entire packet length is 5 bytes. The last two bytes represent the version number = 1.0
+Here 150 indicates the message is the hardware version. 0 always occurs, 5 indicates the entire packet length is 5 bytes. The last two bytes represent the version number = 1.0
 
-Some codes are unknown but return responses, or they may just not be fully implmented. Therefore I list each code out individually even if they are unknown:
+Some codes are unknown but return responses, or they may just not be fully implemented. Therefore I list each code out individually even if they are unknown:
 
 ### BOARD_DUMP 134
 
