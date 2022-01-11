@@ -1,12 +1,13 @@
 # DGT PEGASUS PROTOCOL
 
-This document describes the DGT Pegasus Protocol. The protocol described here is reverse engineered, and thus not the official. Some information may be unclear or incomplete in comparison to the DGT API, however this lets you talk to the board with no commitments.
+This document describes the DGT Pegasus Protocol. The protocol described here is reverse engineered, and thus not the official version. Some information may be unclear or incomplete in comparison to the DGT API, however this lets you talk to the board with no commitments.
 
 The DGT Pegasus is a BLE board, it uses a standard Nordic UART to provide serial functions. Nordic UART has the following UUIDs:
 
-Nordic UART Service is 6E400001-B5A3-F393-E0A9-E50E24DCCA9E
-RX Characteristic (UUID: 6E400002-B5A3-F393-E0A9-E50E24DCCA9E)
+Nordic UART Service is 6E400001-B5A3-F393-E0A9-E50E24DCCA9E  
+RX Characteristic (UUID: 6E400002-B5A3-F393-E0A9-E50E24DCCA9E)  
 TX Characteristic (UUID: 6E400003-B5A3-F393-E0A9-E50E24DCCA9E)
+
 
 Where RX is the receive for the board (i.e. your app or program sends to this) and TX transmits data from the board (to your app or program). Data is received with Notify.
 
@@ -22,51 +23,51 @@ Some codes are unknown but return responses, or they may just not be fully implm
 
 ### BOARD_DUMP 134
 
-	Results in a bitboard representation of the board and where the pieces are. First 3 bytes are therefore 134, 0, 67 . There follows 64 bytes which are either 0 or 1. 1 if there is a piece on the square, 0 if not. These work from the top left, across, and down. So the first byte represents a8 and the last represents h1.
+Results in a bitboard representation of the board and where the pieces are. First 3 bytes are therefore 134, 0, 67 . There follows 64 bytes which are either 0 or 1. 1 if there is a piece on the square, 0 if not. These work from the top left, across, and down. So the first byte represents a8 and the last represents h1.
 
 ### FIELD_UPDATE 142
 
-	Provides notification that a piece has been lifted or placed down on a field. First 3 bytes are 142, 0, 5 . Last two bytes are the field number (0 being top left a8, 63 being bottom right h1) followed by 1 for piece placed on board or 0 for piece lifted from board
+Provides notification that a piece has been lifted or placed down on a field. First 3 bytes are 142, 0, 5 . Last two bytes are the field number (0 being top left a8, 63 being bottom right h1) followed by 1 for piece placed on board or 0 for piece lifted from board
 
 ### UNKNOWN 143
 
-	As yet unknown. However, shortcommand I to the board returns this
+As yet unknown. However, shortcommand I to the board returns this
 
 ### UNKNOWN 144
 
-	As yet unknown. However, shortcommand F to the board returns this
+As yet unknown. However, shortcommand F to the board returns this
 
 ### SERIALNR 145
 
-	Returns a serial number for the board. This does not seem to be related to the actual serial number printed on the board! First 3 bytes are 145, 0, 8. There follows 5 ASCII characters
+Returns a serial number for the board. This does not seem to be related to the actual serial number printed on the board! First 3 bytes are 145, 0, 8. There follows 5 ASCII characters
 
 ### VERSION 147
 
-	Returns version number (presumably software). First three bytes are 147, 0, 5 . Following two bytes are whole value, fractional value. For example 1, 0  is 1.0
+Returns version number (presumably software). First three bytes are 147, 0, 5 . Following two bytes are whole value, fractional value. For example 1, 0  is 1.0
 
 ### HARDWARE_VERSION 150
 
-	Returns the hardware version. First three bytes are 150, 0, 5 . Following two bytes are whole value, fractional value. For example 1,0  is 1.0
+Returns the hardware version. First three bytes are 150, 0, 5 . Following two bytes are whole value, fractional value. For example 1,0  is 1.0
 
 ### BATTERY_STATUS 160
 
-	Returns information about battery charge and connection to charger. First three bytes are 160, 0, 12 . Next byte is battery charge where 88 is the maximum value ( to convert to % take the (value * 114)/100 ). There follows 7 0s. Last byte is 1 when charging.
+Returns information about battery charge and connection to charger. First three bytes are 160, 0, 12 . Next byte is battery charge where 88 is the maximum value ( to convert to % take the (value * 114)/100 ). There follows 7 0s. Last byte is 1 when charging.
 
 ### LONG_SERIALNR 162
 
-	Returns the board serial number. First three bytes are 162, 0, 13. Following are 10 bytes as ASCII for the serial number.
+Returns the board serial number. First three bytes are 162, 0, 13. Following are 10 bytes as ASCII for the serial number.
 
 ### UNKNOWN 163
 
-	As yet unknown. However, shortcommand V to the board returns this
+As yet unknown. However, shortcommand V to the board returns this
 
 ### LOCK_STATE 164
 
-	Returns 164, 0, 4 followed by 0. Presumably the 0 means unlocked
+Returns 164, 0, 4 followed by 0. Presumably the 0 means unlocked
 
 ### DEVKEY_STATE 165
 
-	Unknown return, but probably follows the pattern of LOCK_STATE. It is possible the D shortcommand is meant to call this
+Unknown return, but probably follows the pattern of LOCK_STATE. It is possible the D shortcommand is meant to call this
 
 
 ## COMMANDS TO THE BOARD
@@ -76,26 +77,38 @@ Commands to the board take two formats. For control of the LEDs a protocol simil
 ### SHORTCOMMANDS
 
 @ - Reset. It is a reset but doesn't not seem to reset the board. Presumably sets the board to an initial state as it is sent before each game.
+
 B - Board dump. The board will send back a BOARD_DUMP message representing the bitboard state
+
 D - Unknown. Suspect it is intended to check the DEVKEY_STATE but is unimplemented. Regardless, the app sends it.
+
 E - Serial Number. The board will send back a SERIALNR message
+
 F - Returns UNKNOWN 144 message
+
 G- Trademark. Returns board information. The format for this is:
 
-Digital Game Technology
-Copyright (c) 2021 DGT
-software version: 1.00, build: 210722
+Digital Game Technology  
+Copyright (c) 2021 DGT  
+software version: 1.00, build: 210722  
 hardware version: 1.00, serial no: PXXXXXXXXX
 
 With 13, 10 to represent each new line. Chess.com app and DGT app check text in this to validate that it is a pegasus board.
 
 H - Hardware Version. The board will send back a HARDWARE_VERSION message
+
 I - Returns UNKNOWN 143
+
 L - Battery Status. The board will send back a BATTERY_STATUS message
+
 M - Version. The board will send back a VERSION message
+
 U - Long Serial Number. The board will send back a LONG_SERIALNR message
+
 V - Returns Unknown 163
+
 Y - Lock State. The board will send back a LOCK_STATE 164 message
+
 Z - Checks if the device is authorised. Unknown. Never called
 
 ### LED COMMANDS
@@ -116,25 +129,25 @@ Note: the last byte is always zero.
 
 Some examples:
 
-Blink LED on c8 - 96, 6, 5, 7, 1, 1, 2, 0
-96 = LEDs
-6 = There are 6 bytes after this byte
-5 = On
-7 = Fast
-1 = Flash once
-1 = Intensity
-2 = c8
+Blink LED on c8 - 96, 6, 5, 7, 1, 1, 2, 0  
+96 = LEDs  
+6 = There are 6 bytes after this byte  
+5 = On  
+7 = Fast  
+1 = Flash once  
+1 = Intensity  
+2 = c8  
 0 = always 0
 
-Indicate move a8 to a7 - 96, 7, 5, 7, 0, 1, 0, 8, 0
-96 = LEDs
-7 = There are 7 bytes after this byte
-5 = On
-7 = Fast
-0 = Continuous pulse
-1 = Intensity
-0 = a8
-8 = a7
+Indicate move a8 to a7 - 96, 7, 5, 7, 0, 1, 0, 8, 0  
+96 = LEDs  
+7 = There are 7 bytes after this byte  
+5 = On  
+7 = Fast  
+0 = Continuous pulse  
+1 = Intensity  
+0 = a8  
+8 = a7  
 0 = always 0
 
 ## OTHER
