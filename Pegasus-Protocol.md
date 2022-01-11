@@ -41,6 +41,17 @@ As yet unknown. However, shortcommand F to the board returns this
 
 Returns a serial number for the board. This does not seem to be related to the actual serial number printed on the board! First 3 bytes are 145, 0, 8. There follows 5 ASCII characters
 
+### TRADEMARK 146
+
+Returns board manufacturer, copyright, software version, hardware version, etc as ASCII string with 13, 10 as newlines.
+
+Digital Game Technology  
+Copyright (c) 2021 DGT  
+software version: 1.00, build: 210722  
+hardware version: 1.00, serial no: PXXXXXXXXX
+
+Chess.com app and DGT app check text in this to validate that it is a pegasus board.
+
 ### VERSION 147
 
 Returns version number (presumably software). First three bytes are 147, 0, 5 . Following two bytes are whole value, fractional value. For example 1, 0  is 1.0
@@ -86,14 +97,7 @@ E - Serial Number. The board will send back a SERIALNR message
 
 F - Returns UNKNOWN 144 message
 
-G- Trademark. Returns board information. The format for this is:
-
-Digital Game Technology  
-Copyright (c) 2021 DGT  
-software version: 1.00, build: 210722  
-hardware version: 1.00, serial no: PXXXXXXXXX
-
-With 13, 10 to represent each new line. Chess.com app and DGT app check text in this to validate that it is a pegasus board.
+G- Trademark. The board will send a TRADEMARK message
 
 H - Hardware Version. The board will send back a HARDWARE_VERSION message
 
