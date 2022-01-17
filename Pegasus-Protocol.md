@@ -31,7 +31,7 @@ Provides notification that a piece has been lifted or placed down on a field. Fi
 
 ### UNKNOWN 143
 
-As yet unknown. However, shortcommand I to the board returns this
+As yet unknown. However, shortcommand I to the board returns this. This has no data so it returns 143, 0, 3
 
 ### UNKNOWN 144
 
