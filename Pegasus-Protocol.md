@@ -78,7 +78,7 @@ Returns 164, 0, 4 followed by 0. Presumably the 0 means unlocked
 
 ### DEVKEY_STATE 165
 
-Unknown return, but probably follows the pattern of LOCK_STATE. It is possible the D shortcommand is meant to call this
+Returns status of the developer key 165, 0, 4, 0 . Presumably 0 means okay
 
 
 ## COMMANDS TO THE BOARD
@@ -91,7 +91,7 @@ Commands to the board take two formats. For control of the LEDs a protocol simil
 
 B - Board dump. The board will send back a BOARD_DUMP message representing the bitboard state
 
-D - Unknown. Suspect it is intended to check the DEVKEY_STATE but is unimplemented. Regardless, the app sends it.
+D - Unknown. Regardless, the app sends it.
 
 E - Serial Number. The board will send back a SERIALNR message
 
@@ -113,7 +113,7 @@ V - Returns Unknown 163
 
 Y - Lock State. The board will send back a LOCK_STATE 164 message
 
-Z - Checks if the device is authorised. Unknown. Never called
+Z - Checks if the device is authorised. Returns DEVKEY_STATE message
 
 ### LED COMMANDS
 
