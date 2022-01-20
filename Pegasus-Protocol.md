@@ -91,7 +91,7 @@ Commands to the board take two formats. For control of the LEDs a protocol simil
 
 B - Board dump. The board will send back a BOARD_DUMP message representing the bitboard state
 
-D - Asks the board to start send FIELD_UPDATE messages when a piece is lifted or placed on the board
+D - Asks the board to start sending FIELD_UPDATE messages when a piece is lifted or placed on the board
 
 E - Serial Number. The board will send back a SERIALNR message
 
