@@ -1,1 +1,2 @@
-Welcome to the DGTCentaur wiki!
+[[/resources/images/welcome.jpg]]
+# Welcome to the DGTCentaurMods wiki!
