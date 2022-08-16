@@ -160,4 +160,4 @@ Some sequences seem not strictly necessary but always sent, these could perhaps 
 
 On a new game the shortcommand @ is sent, followed by the shortcommand D, followed by 96, 2, 0, 0 to turn off the lights. This presumably ensures the board is in a known starting state.
 
-On connection the board likes to register a Developer's key. This doesn't seem to currently have any effect, perhaps with later firmware. the DGT Chess App key is sent openly so you can just send that :) To send the key to the board use the byte sequence 99 7 190 245 174 221 169 95 0 .
+On connection the board likes to register a Developer's key. The Bitboard returns all 0x7Fs and lights do not work until this is sent. the DGT Chess App key is sent openly so you can just send that :) To send the key to the board use the byte sequence 99 7 190 245 174 221 169 95 0 .
