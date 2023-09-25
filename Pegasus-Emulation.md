@@ -2,7 +2,7 @@
 
 The DGT Centaur with DGT Centaur Mods installed is capable of emulating the later DGT Pegasus board. To do this select "DGT Pegasus" from the menu.
 
-![](/resources/images/pegasusmenu.jpg)
+[[/resources/images/pegasusmenu.jpg]]
 
 You will see the following screen.
 
