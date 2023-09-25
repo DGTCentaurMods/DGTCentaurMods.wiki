@@ -6,7 +6,7 @@ The DGT Centaur with DGT Centaur Mods installed is capable of emulating the late
 
 You will see the following screen.
 
-![](/resources/images/pegasusmain.jpg)
+[[/resources/images/pegasusmain.jpg]]
 
 When you see this screen you are ready to connect to your board as if it is a Pegasus. Any app compatible with the Pegasus, including the original DGT Chess App https://digitalgametechnology.com/faq/pegasus/where-can-i-download-the-dgt-chess-app , will connect to and work with the board. The apps functionality, such as playing on Lichess, is then available to you.
 
