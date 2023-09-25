@@ -9,6 +9,8 @@ DGT Centaur Mods adds additional features to your DGT Centaur. There's so much i
 
 [DGT Pegasus](Pegasus-Emulation)
 
+[Engines](Engine-Play)
+
 ## Other
 
 [Network Share](Network-share)
