@@ -5,8 +5,8 @@ DGT Centaur Mods adds additional features to your DGT Centaur. There's so much i
 
 ## Items available from the board menu
 
-[DGT Centaur](Playing against the original DGT Centaur Software)
+[DGT Centaur](Playing-against-the-original-DGT-Centaur-Software)
 
 ## Other
 
-[Network Share](Network share)
+[Network Share](Network-share)
