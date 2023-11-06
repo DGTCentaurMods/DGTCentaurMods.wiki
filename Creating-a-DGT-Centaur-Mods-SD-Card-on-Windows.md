@@ -1,1 +1,3 @@
-[NewWindowsSetupToolInstructions.pdf](https://github.com/EdNekebno/DGTCentaurMods/files/12643328/NewWindowsSetupToolInstructions.pdf)
+This page has moved, it can now be found on our website:
+
+https://dgtcentaurmods.github.io/new-windows-setup-tool/
